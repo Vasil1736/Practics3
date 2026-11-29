@@ -1,0 +1,34 @@
+
+@{
+    ViewData["Title"] = "Greetings";
+
+    DateTime currentTime = DateTime.Now;
+    string greeting;
+    string message;
+
+    if (currentTime.Hour < 12)
+    {
+        greeting = "Good morning!";
+        message = "Have a nice day!";
+    }
+    else if (currentTime.Hour < 18)
+    {
+        greeting = "Good afternoon!";
+        message = "Hope you are having a great day!";
+    }
+    else
+    {
+        greeting = "Good evening!";
+        message = "Have a relaxing evening!";
+    }
+}
+
+<h1>@greeting</h1>
+
+<h2>@message</h2>
+
+<p>Current date: @currentTime.ToShortDateString()</p>
+
+<p>Current time: @currentTime.ToShortTimeString()</p>
+
+<p>Day of week: @currentTime.DayOfWeek</p>

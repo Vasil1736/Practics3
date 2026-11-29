@@ -1,0 +1,20 @@
+
+@{
+    ViewData["Title"] = "Order Result";
+}
+
+<h1>Order Result</h1>
+
+<div class="alert alert-success">
+    <h3>Thank you for your order!</h3>
+
+    <p>@ViewBag.Message</p>
+</div>
+
+<a asp-action="ShoppingCart" class="btn btn-primary">
+    Back to Shopping Cart
+</a>
+
+<a asp-action="SprintTasks" class="btn btn-secondary">
+    Sprint Tasks
+</a>

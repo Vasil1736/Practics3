@@ -1,0 +1,19 @@
+
+@{
+    ViewData["Title"] = "SuperMarkets";
+
+    List<string> markets = ViewBag.SuperMarkets;
+}
+
+<h1>SuperMarkets</h1>
+
+<h3>Available supermarkets:</h3>
+
+<ol>
+    @foreach (string market in markets)
+    {
+        <li>@market</li>
+    }
+</ol>
+
+<h3>Total supermarkets: @markets.Count</h3>

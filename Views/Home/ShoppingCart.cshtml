@@ -1,0 +1,71 @@
+
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Shopping Cart";
+
+    var supermarkets = new SelectList(ViewBag.SuperMarkets);
+
+    var products = new MultiSelectList(ViewBag.Products);
+
+    string today = DateTime.Today.ToString("dd.MM.yyyy");
+    string tomorrow = DateTime.Today.AddDays(1).ToString("dd.MM.yyyy");
+    string dayAfterTomorrow = DateTime.Today.AddDays(2).ToString("dd.MM.yyyy");
+}
+
+<h1>Shopping Cart</h1>
+
+@using (Html.BeginForm("ShoppingCart", "Home", FormMethod.Post))
+{
+    <div class="mb-3">
+        @Html.Label("name", "Your name:")
+        @Html.TextBox("name", null, new { @class = "form-control", required = "required" })
+    </div>
+
+    <div class="mb-3">
+        @Html.Label("address", "Delivery address:")
+        @Html.TextBox("address", null, new { @class = "form-control", required = "required" })
+    </div>
+
+    <div class="mb-3">
+        @Html.Label("phone", "Phone:")
+        @Html.TextBox("phone", null, new { @class = "form-control", required = "required" })
+    </div>
+
+    <div class="mb-3">
+        <label>Select supermarket:</label>
+        @Html.DropDownList("supermarket", supermarkets, "-- Select supermarket --",
+            new { @class = "form-select", required = "required" })
+    </div>
+
+    <div class="mb-3">
+        <label>Choose delivery date:</label>
+
+        <div>
+            @Html.RadioButton("deliveryDate", today, true)
+            @today
+        </div>
+
+        <div>
+            @Html.RadioButton("deliveryDate", tomorrow)
+            @tomorrow
+        </div>
+
+        <div>
+            @Html.RadioButton("deliveryDate", dayAfterTomorrow)
+            @dayAfterTomorrow
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label>Select products:</label>
+        @Html.ListBox("products", products,
+            new { @class = "form-select", size = "5" })
+    </div>
+
+    <input type="submit" value="Submit order" class="btn btn-primary" />
+}
+
+<p class="mt-3">
+    <a asp-action="SprintTasks">Back to Sprint Tasks</a>
+</p>
