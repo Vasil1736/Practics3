@@ -1,0 +1,28 @@
+@model ViewsApp.Models.Product
+@{
+    ViewData["Title"] = "Create product";
+}
+<h1>Create product</h1>
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Name</label>
+        <input asp-for="Name" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label">Description</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Category" class="form-label">Category</label>
+        <input asp-for="Category" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label">Price</label>
+        <input asp-for="Price" class="form-control" type="number" min="0" step="0.01" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a href="/products/index" class="btn btn-secondary">Cancel</a>
+</form>

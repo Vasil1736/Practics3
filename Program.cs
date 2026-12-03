@@ -8,7 +8,7 @@ builder.Services.AddControllersWithViews();
 
 // Реєструємо сервіс часу
 builder.Services.AddSingleton<ITimeService, SimpleTimeService>();
-
+builder.Services.AddSingleton<ProductStore>();
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())

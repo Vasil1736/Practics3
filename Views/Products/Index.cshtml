@@ -1,0 +1,47 @@
+@model List<ViewsApp.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+}
+<h1>Products</h1>
+
+<form method="get" action="/products/index" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <input class="form-control" name="name" placeholder="Назва товару" value="@Context.Request.Query["name"]" />
+    </div>
+    <div class="col-md-3">
+        <input class="form-control" name="category" placeholder="Категорія" value="@Context.Request.Query["category"]" />
+    </div>
+    <div class="col-md-2">
+        <input class="form-control" type="number" step="0.01" name="minPrice" placeholder="Ціна від" value="@Context.Request.Query["minPrice"]" />
+    </div>
+    <div class="col-md-2">
+        <input class="form-control" type="number" step="0.01" name="maxPrice" placeholder="Ціна до" value="@Context.Request.Query["maxPrice"]" />
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100" type="submit">Фільтрувати</button>
+    </div>
+</form>
+
+<p><a class="btn btn-success" href="/products/create">Add new product</a></p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var product in Model)
+    {
+        <tr>
+            <td>@product.Id</td>
+            <td>@product.Name</td>
+            <td>@product.Category</td>
+            <td>@product.Price.ToString("0.00")</td>
+            <td>
+                <a href="/products/@product.Id">View</a> |
+                <a href="/products/edit/@product.Id">Edit</a> |
+                <a href="/products/delete/@product.Id" onclick="return confirm('Delete this product?')">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
